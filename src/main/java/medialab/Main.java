@@ -1,22 +1,24 @@
 package medialab;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.Gson;
+import medialab.model.Island;
 import java.io.FileReader;
 import java.nio.charset.StandardCharsets;
 
 public class Main {
-    static {
-        System.setOut(new java.io.PrintStream(System.out, true, StandardCharsets.UTF_8));
-    }
     public static void main(String[] args) {
         String path = "medialab/scenarios/a/island.json";
+        Gson gson = new Gson();
+
         try (FileReader reader = new FileReader(path, StandardCharsets.UTF_8)) {
-            JsonObject island = JsonParser.parseReader(reader).getAsJsonObject();
-            System.out.println("Island Name: " + island.get("name").getAsString());
-            System.out.println("Budget: " + island.get("budget").getAsDouble() + " €");
+            Island island = gson.fromJson(reader, Island.class);
+
+            System.out.println("Island: " + island.getName() + " (" + island.getWidth() + "x" + island.getHeight() + ")");
+            System.out.println("Budget: " + island.getBudget());
+            System.out.println("Units: " + island.getUnits());
+            System.out.println("Sites: " + island.getSites());
         } catch (Exception e) {
-            System.err.println("Parse error: " + e.getMessage());
+            System.err.println("Error: " + e.getMessage());
         }
     }
 }
