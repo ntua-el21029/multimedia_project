@@ -1,54 +1,45 @@
 package medialab;
 
-import com.google.gson.Gson;
-import medialab.model.Catalog;
-import medialab.model.CatalogItem;
-import medialab.model.Island;
-import medialab.model.IslandUnit;
-import medialab.model.Site;
+import medialab.model.ScenarioLoader;
+import medialab.model.DayTotal;
+import medialab.model.HourlyRecord;
+import medialab.model.ScenarioFinal;
 
-import java.io.FileReader;
-import java.nio.charset.StandardCharsets;
+import java.io.IOException;
+import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {
-        String scenario = "b";
-        String islandPath = "medialab/scenarios/" + scenario + "/island.json";
-        String catalogPath = "medialab/scenarios/" + scenario + "/catalog.json";
-        Gson gson = new Gson();
+        ScenarioLoader loader = new ScenarioLoader();
+        Path scenarioPath = Path.of("medialab/scenarios/b");
 
-        try (FileReader islandReader = new FileReader(islandPath, StandardCharsets.UTF_8);
-             FileReader catalogReader = new FileReader(catalogPath, StandardCharsets.UTF_8)) {
+        try {
+            ScenarioFinal scenario = loader.load(scenarioPath);
 
-            Island island = gson.fromJson(islandReader, Island.class);
-            Catalog catalog = gson.fromJson(catalogReader, Catalog.class);
+            System.out.println("Island: " + scenario.getIsland().getName());
+            System.out.println("Units in the island: " + scenario.getIsland().getUnits().size());
+            System.out.println("Types in the catalog: " + scenario.getCatalog().getItems().size());
+            System.out.println("Simulation days: " + scenario.getDays().size());
+            System.out.println("--------------------------------------------------");
 
-            System.out.printf("Island: %s (%dx%d) | Budget: %.2f EUR%n",
-                    island.getName(),
-                    island.getWidth(),
-                    island.getHeight(),
-                    island.getBudget());
-
-            System.out.println("\n--- Units ---");
-            for (IslandUnit unit : island.getUnits()) {
-                System.out.printf("- %s at (%d, %d) | Type: %s%n",
-                        unit.getId(), unit.getX(), unit.getY(), unit.getType());
+            for (DayTotal day : scenario.getDays()) {
+                System.out.printf("Day: %-10s | Weight: %5.1f | Hours: %d%n",
+                        day.getName(), day.getWeight(), day.getRecords().size());
             }
 
-            System.out.println("\n--- Sites ---");
-            for (Site site : island.getSites()) {
-                System.out.printf("- %s at (%d, %d) | Allowed: %s%n",
-                        site.getId(), site.getX(), site.getY(), site.getAllowed());
+            if (!scenario.getDays().isEmpty() && !scenario.getDays().get(0).getRecords().isEmpty()) {
+                DayTotal firstDay = scenario.getDays().get(0);
+                HourlyRecord firstHour = firstDay.getRecords().get(0);
+                System.out.println("--------------------------------------------------");
+                System.out.println("Sample (" + firstDay.getName() + ", hour " + firstHour.getHour() + "): "
+                        + "solar=" + firstHour.getSolar()
+                        + ", wind=" + firstHour.getWindMs()
+                        + ", village=" + firstHour.getLoadFactor("village"));
             }
 
-            System.out.println("\n--- Catalog Items ---");
-            for (CatalogItem item : catalog.getItems()) {
-                System.out.printf("- %s [%s] | Size: %.0f | Capex: %.0f EUR%n",
-                        item.getId(), item.getType(), item.getSize(), item.getCapex());
-            }
-
-        } catch (Exception e) {
-            System.err.println("Error: " + e.getMessage());
+        } catch (IOException e) {
+            System.err.println("Error loading the scenario: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }

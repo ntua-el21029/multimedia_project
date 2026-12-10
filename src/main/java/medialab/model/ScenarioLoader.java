@@ -44,10 +44,10 @@ public class ScenarioLoader {
 
         Map<String, Double> weightsMap = loadWeights(daysDir.resolve("weights.json"));
 
-        try (Stream<Path> files = Files.list(daysDir)) {
+        try (Stream<Path> files = Files.list(daysDir)) {  // opens a stream of paths to the files in the days directory
             List<Path> csvFiles = files
                     .filter(p -> p.toString().endsWith(".csv"))
-                    .sorted(Comparator.comparing(p -> p.getFileName().toString()))
+                    .sorted(Comparator.comparing(p -> p.getFileName().toString())) // sorts the files by name
                     .toList();
 
             for (Path csvFile : csvFiles) {
