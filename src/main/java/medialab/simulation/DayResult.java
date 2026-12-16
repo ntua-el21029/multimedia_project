@@ -9,14 +9,14 @@ public class DayResult {
     private final double totalDemand;
     private final double totalDieselEnergy;
     private final double totalUnservedEnergy;
-    private final double totalCurtailment;
+    private final double totalCutback;
     private final int dieselStartups;
     private final double totalEmissionsKg;
     private final double operatingCost;
 
     public DayResult(String dayName, double weight, List<HourlyResult> hourlySteps,
                                double totalDemand, double totalDieselEnergy, double totalUnservedEnergy,
-                               double totalCurtailment, int dieselStartups, double totalEmissionsKg,
+                               double totalCutback, int dieselStartups, double totalEmissionsKg,
                                double operatingCost) {
         this.dayName = dayName;
         this.weight = weight;
@@ -24,7 +24,7 @@ public class DayResult {
         this.totalDemand = totalDemand;
         this.totalDieselEnergy = totalDieselEnergy;
         this.totalUnservedEnergy = totalUnservedEnergy;
-        this.totalCurtailment = totalCurtailment;
+        this.totalCutback = totalCutback;
         this.dieselStartups = dieselStartups;
         this.totalEmissionsKg = totalEmissionsKg;
         this.operatingCost = operatingCost;
@@ -36,7 +36,7 @@ public class DayResult {
     public double getTotalDemand() { return totalDemand; }
     public double getTotalDieselEnergy() { return totalDieselEnergy; }
     public double getTotalUnservedEnergy() { return totalUnservedEnergy; }
-    public double getTotalCurtailment() { return totalCurtailment; }
+    public double getTotalCutback() { return totalCutback; }
     public int getDieselStartups() { return dieselStartups; }
     public double getTotalEmissionsKg() { return totalEmissionsKg; }
     public double getOperatingCost() { return operatingCost; }
