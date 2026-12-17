@@ -11,13 +11,13 @@ public class SimulationResult {
     private final double totalAnnualCost; // K
     private final double annualEmissionsKg;
     private final double totalUnservedEnergy;
-    private final double totalCurtailment;
-    private final double resShare;        // Μερίδιο ΑΠΕ (0..1)
-    private final boolean feasible;       // Αποδεκτό σχέδιο (budget & μηδέν μπλακάουτ)
+    private final double totalCutback;
+    private final double resShare;        
+    private final boolean feasible;       
 
     public SimulationResult(Placement placement, List<DayResult> dayResults, double totalInvestment,
                             double annualizedInvestment, double annualOperatingCost, double totalAnnualCost,
-                            double annualEmissionsKg, double totalUnservedEnergy, double totalCurtailment,
+                            double annualEmissionsKg, double totalUnservedEnergy, double totalCutback,
                             double resShare, boolean feasible) {
         this.placement = placement;
         this.dayResults = dayResults;
@@ -27,7 +27,7 @@ public class SimulationResult {
         this.totalAnnualCost = totalAnnualCost;
         this.annualEmissionsKg = annualEmissionsKg;
         this.totalUnservedEnergy = totalUnservedEnergy;
-        this.totalCurtailment = totalCurtailment;
+        this.totalCutback = totalCutback;
         this.resShare = resShare;
         this.feasible = feasible;
     }
@@ -40,7 +40,7 @@ public class SimulationResult {
     public double getTotalAnnualCost() { return totalAnnualCost; }
     public double getAnnualEmissionsKg() { return annualEmissionsKg; }
     public double getTotalUnservedEnergy() { return totalUnservedEnergy; }
-    public double getTotalCurtailment() { return totalCurtailment; }
+    public double getTotalCutback() { return totalCutback; }
     public double getResShare() { return resShare; }
     public boolean isFeasible() { return feasible; }
 }
